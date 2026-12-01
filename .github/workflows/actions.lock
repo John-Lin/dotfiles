@@ -6,13 +6,15 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-python@v7.1.0'
-        - 'github/gh-actions-lock@verify/v0.5.1'
         - 'leafo/gh-actions-lua@v13.1.0'
         - 'leafo/gh-actions-luarocks@v6.1.1'
     '.github/workflows/lazy-lock-update.yml':
         - 'actions/checkout@v7.0.1'
         - 'peter-evans/create-pull-request@v8.1.3'
         - 'rhysd/action-setup-vim@v1.6.1'
+    '.github/workflows/verify-lockfile.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'github/gh-actions-lock@verify/v0.5.1'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'

@@ -70,7 +70,7 @@ Use restore here, not update: `restore` matches your local plugins to `lazy-lock
 
 ## GitHub Actions Dependencies
 
-GitHub's [gh-actions-lock](https://github.com/github/gh-actions-lock) extension pins workflow actions to exact commits in `.github/workflows/actions.lock`. CI verifies the lockfile on pushes and pull requests targeting `master` or `main`.
+GitHub's [gh-actions-lock](https://github.com/github/gh-actions-lock) extension pins workflow actions to exact commits in `.github/workflows/actions.lock`. The `verify-lockfile` workflow checks it on every pull request and on pushes to `master` or `main`.
 
 After adding a workflow or changing a `uses:` reference, regenerate and verify the lockfile from the repository root with an authenticated GitHub CLI:
 

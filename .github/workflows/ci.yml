@@ -19,9 +19,6 @@ jobs:
       with:
         persist-credentials: false
 
-    - name: Verify workflow dependency lockfile
-      uses: github/gh-actions-lock@verify/v0.5.1
-
     - name: Set up Lua
       uses: leafo/gh-actions-lua@v13.1.0
       with:
