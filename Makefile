@@ -214,7 +214,11 @@ check-syntax:
 # Lint configuration files
 lint:
 	@echo "🔍 Running linter..."
-	@command -v luacheck >/dev/null 2>&1 && luacheck nvim/.config/nvim/lua/ nvim/.config/nvim/init.lua || echo "⚠️  luacheck not found, skipping Lua linting"
+	@if command -v luacheck >/dev/null 2>&1; then \
+		luacheck nvim/.config/nvim/lua/ nvim/.config/nvim/init.lua; \
+	else \
+		echo "⚠️  luacheck not found, skipping Lua linting"; \
+	fi
 	@echo "✅ Linting completed"
 
 .PHONY: all require-stow clean clean-force clean-ghostty clean-neovim clean-zsh clean-tig clean-tmux clean-aerospace sync sync-ghostty sync-ghostty-linux sync-ghostty-linux-force sync-neovim sync-zsh sync-tig sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint

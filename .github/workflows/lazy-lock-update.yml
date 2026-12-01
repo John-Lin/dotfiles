@@ -2,7 +2,7 @@ name: Update Lazy Lock
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '17 0 * * 1' # Mondays at 00:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -19,10 +19,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7.0.1
 
       - name: Set up Neovim
-        uses: rhysd/action-setup-vim@v1
+        uses: rhysd/action-setup-vim@v1.6.1
         with:
           neovim: true
 
@@ -35,7 +35,7 @@ jobs:
         run: nvim --headless "+Lazy! update" +qa
 
       - name: Create pull request
-        uses: peter-evans/create-pull-request@v8
+        uses: peter-evans/create-pull-request@v8.1.3
         with:
           add-paths: |
             nvim/.config/nvim/lazy-lock.json
