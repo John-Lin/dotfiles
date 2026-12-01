@@ -4,3 +4,6 @@
 # Local-only zsh configuration (machine-specific)
 *.local
 zsh/.zshrc.local
+
+# Neovim clipboard provider installed by an Omarchy migration
+/nvim/.config/nvim/lua/config/remote_clipboard.lua
