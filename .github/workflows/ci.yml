@@ -6,24 +6,32 @@ on:
   pull_request:
     branches: [ master, main ]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-26.04
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Verify workflow dependency lockfile
+      uses: github/gh-actions-lock@verify/v0.5.1
 
     - name: Set up Lua
-      uses: leafo/gh-actions-lua@v10
+      uses: leafo/gh-actions-lua@v13.1.0
       with:
-        luaVersion: "5.4"
+        luaVersion: "5.4.9"
 
     - name: Set up LuaRocks
-      uses: leafo/gh-actions-luarocks@v4
+      uses: leafo/gh-actions-luarocks@v6.1.1
 
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7.1.0
       with:
         python-version: '3.x'
 
@@ -32,7 +40,7 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y stow tmux
         # Install luacheck via luarocks (requires Lua setup first)
-        luarocks install luacheck
+        luarocks install luacheck 1.2.0-1
 
     - name: Run syntax check
       run: make check-syntax
@@ -57,8 +65,9 @@ jobs:
 
     - name: Check Lua formatting
       run: |
-        # Download and run stylua for format checking
-        wget -q https://github.com/JohnnyMorganz/StyLua/releases/latest/download/stylua-linux-x86_64.zip
+        # Match the StyLua release used by prek and verify the downloaded archive.
+        wget -q https://github.com/JohnnyMorganz/StyLua/releases/download/v2.6.0/stylua-linux-x86_64.zip
+        echo 'a485f72bbfa22e4642e77a84b5edc2611a5cab7477b34e2e709dd8f78e919895  stylua-linux-x86_64.zip' | sha256sum -c -
         unzip -q stylua-linux-x86_64.zip
         chmod +x stylua
         ./stylua --check nvim/.config/nvim/

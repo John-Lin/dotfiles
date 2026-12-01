@@ -58,7 +58,7 @@ After installing the configuration, reload Ghostty and start a new tmux server t
 
 ## Neovim Plugin Sync
 
-When the automated lazy.nvim lockfile PR is merged, pull the repo and then sync your local plugin installs to the updated lockfile:
+The lazy.nvim lockfile workflow runs every Monday at 00:17 UTC and can also be run manually from GitHub Actions. When its PR is merged, pull the repo and then sync your local plugin installs to the updated lockfile:
 
 ```bash
 git pull
@@ -67,6 +67,20 @@ nvim --headless "+Lazy! restore" +qa
 
 Inside Neovim you can do the same thing with `:Lazy` and then press `R`.
 Use restore here, not update: `restore` matches your local plugins to `lazy-lock.json`, while `update` moves plugins forward and rewrites the lockfile.
+
+## GitHub Actions Dependencies
+
+GitHub's [gh-actions-lock](https://github.com/github/gh-actions-lock) extension pins workflow actions to exact commits in `.github/workflows/actions.lock`. CI verifies the lockfile on pushes and pull requests targeting `master` or `main`.
+
+After adding a workflow or changing a `uses:` reference, regenerate and verify the lockfile from the repository root with an authenticated GitHub CLI:
+
+```bash
+gh extension install github/gh-actions-lock # first time only
+gh actions-lock
+gh actions-lock --verify
+```
+
+Commit the generated lockfile alongside the workflow changes; do not edit it by hand.
 
 ## Repo Layout
 
