@@ -2,7 +2,10 @@
 repo = "https://github.com/pre-commit/pre-commit-hooks"
 rev = "v6.0.0"
 hooks = [
+  { id = "check-json" },
+  { id = "check-toml" },
   { id = "check-yaml" },
+  { id = "check-merge-conflict", args = ["--assume-in-merge"] },
   { id = "end-of-file-fixer" },
   { id = "trailing-whitespace" },
 ]
@@ -11,4 +14,10 @@ repo = "https://github.com/Calinou/pre-commit-luacheck"
 rev = "v1.0.0"
 hooks = [
   { id = "luacheck" },
+]
+[[repos]]
+repo = "https://github.com/JohnnyMorganz/StyLua"
+rev = "v2.6.0"
+hooks = [
+  { id = "stylua-github", args = ["--check"] },
 ]
