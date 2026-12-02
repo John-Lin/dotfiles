@@ -9,12 +9,16 @@ fi
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+# Powerlevel10k's gitstatus can move a shell out of the terminal's foreground
+# process group when a launcher such as Rex starts it without job control.
+if [[ -o monitor && -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 (( ${+commands[direnv]} )) && emulate zsh -c "$(direnv hook zsh)"
 
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+if [[ -o monitor ]]; then
+  source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
+fi
 
 # Keep PATH entries unique across repeated reloads.
 typeset -U path PATH
@@ -125,7 +129,9 @@ alias ff="fzf --preview 'bat --style=numbers --color=always {}'"
 # (interactive, login, and non-interactive), not just this interactive config.
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+if [[ -o monitor && -f ~/.p10k.zsh ]]; then
+  source ~/.p10k.zsh
+fi
 
 # Source local-only configuration for machine-specific secrets and overrides.
 [[ ! -f ~/.zshrc.local ]] || source ~/.zshrc.local
