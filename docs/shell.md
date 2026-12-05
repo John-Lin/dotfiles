@@ -39,20 +39,21 @@ Machine-specific secrets and overrides should go in:
 
 ## Ghostty
 
-Install:
+On macOS, follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
+
+On Linux, run:
 
 ```bash
-make sync-ghostty
 make sync-ghostty-linux
 ```
 
 Files:
-- `ghostty/.config/ghostty/config` - macOS Ghostty config
 - `ghostty-linux/.config/ghostty/config` - Linux Ghostty config
 - `ghostty-linux/.config/ghostty/custom.conf` - extra Linux overrides
 
 If Linux already has `~/.config/ghostty/config`, `make sync-ghostty-linux` only installs `custom.conf`.
 If `custom.conf` already exists with unmanaged contents, the sync stops unless you use `make sync-ghostty-linux-force`.
+`make clean-ghostty` removes only links from the Linux Stow package.
 
 ## Alacritty
 
