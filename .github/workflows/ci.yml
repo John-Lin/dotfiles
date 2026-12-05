@@ -36,6 +36,11 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y stow tmux
+        # Verify the pinned chezmoi release before installing it for the smoke test.
+        wget -q https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_amd64.tar.gz
+        echo '5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb  chezmoi_2.74.2_linux_amd64.tar.gz' | sha256sum -c -
+        tar -xzf chezmoi_2.74.2_linux_amd64.tar.gz chezmoi
+        sudo install -m 0755 chezmoi /usr/local/bin/chezmoi
         # Install luacheck via luarocks (requires Lua setup first)
         luarocks install luacheck 1.2.0-1
 
