@@ -46,18 +46,11 @@ require-stow:
 # Install all dotfiles (removed automatic installation)
 sync:
 	@echo "⚠️  Please specify which configuration to install:"
-	@echo "  make sync-ghostty       - Install Ghostty configuration"
 	@echo "  make sync-ghostty-linux - Install Ghostty Linux configuration"
 	@echo "  make sync-neovim        - Install Neovim configuration"
 	@echo "  make sync-zsh           - Install Zsh configuration"
 	@echo "  make sync-tmux          - Install tmux configuration"
 	@echo "  make sync-aerospace     - Install Aerospace configuration"
-
-# Install Ghostty configuration
-sync-ghostty: require-stow
-	@echo "🖥️  Installing Ghostty configuration..."
-	stow -t ~ ghostty
-	@echo "✅ Ghostty configuration installed"
 
 # Install Ghostty configuration (Linux specific)
 sync-ghostty-linux: require-stow
@@ -115,7 +108,7 @@ sync-aerospace: require-stow
 clean:
 	@echo "⚠️  WARNING: This will remove configurations managed by this Makefile!"
 	@echo "  - ~/.config/nvim/"
-	@echo "  - ~/.config/ghostty/config"
+	@echo "  - ~/.config/ghostty/{config,custom.conf} (Linux Stow package only)"
 	@echo "  - ~/.config/aerospace/aerospace.toml"
 	@echo "  - ~/.config/borders/bordersrc"
 	@echo "  - ~/.config/tmux/"
@@ -141,10 +134,10 @@ clean-force:
 
 # Individual clean targets
 clean-ghostty:
-	@echo "🧹 Removing Ghostty configuration..."
-	@command -v stow >/dev/null 2>&1 && { stow -D -t ~ ghostty 2>/dev/null || stow -D -t ~ ghostty-linux 2>/dev/null; } || { $(call remove_managed_path,$${HOME}/.config/ghostty/config,$(REPO_ROOT)/ghostty/.config/ghostty/config); $(call remove_managed_path,$${HOME}/.config/ghostty/config,$(REPO_ROOT)/ghostty-linux/.config/ghostty/config); }
+	@echo "🧹 Removing Ghostty Linux configuration..."
+	@command -v stow >/dev/null 2>&1 && stow -D -t ~ ghostty-linux 2>/dev/null || { $(call remove_managed_path,$${HOME}/.config,$(REPO_ROOT)/ghostty-linux/.config,quiet); $(call remove_managed_path,$${HOME}/.config/ghostty,$(REPO_ROOT)/ghostty-linux/.config/ghostty,quiet); $(call remove_managed_path,$${HOME}/.config/ghostty/config,$(REPO_ROOT)/ghostty-linux/.config/ghostty/config); }
 	@$(call remove_managed_path,$${HOME}/.config/ghostty/custom.conf,$(REPO_ROOT)/ghostty-linux/.config/ghostty/custom.conf)
-	@echo "✅ Ghostty configuration removed"
+	@echo "✅ Ghostty Linux configuration removed"
 
 clean-tmux:
 	@echo "🧹 Removing tmux configuration..."
@@ -207,4 +200,4 @@ lint:
 	fi
 	@echo "✅ Linting completed"
 
-.PHONY: all require-stow clean clean-force clean-ghostty clean-neovim clean-zsh clean-tmux clean-aerospace sync sync-ghostty sync-ghostty-linux sync-ghostty-linux-force sync-neovim sync-zsh sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint
+.PHONY: all require-stow clean clean-force clean-ghostty clean-neovim clean-zsh clean-tmux clean-aerospace sync sync-ghostty-linux sync-ghostty-linux-force sync-neovim sync-zsh sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint

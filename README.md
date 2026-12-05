@@ -15,7 +15,6 @@ make sync
 # Common installs
 make sync-zsh
 make sync-neovim
-make sync-ghostty
 make sync-tmux
 ```
 
@@ -27,7 +26,6 @@ Use the corresponding `*-force` target only when you explicitly want to replace 
 ```bash
 make sync-neovim        # Neovim configuration
 make sync-zsh           # Zsh shell configuration
-make sync-ghostty       # Ghostty terminal (macOS)
 make sync-ghostty-linux # Ghostty terminal (Linux)
 make sync-tmux          # tmux configuration
 make sync-aerospace     # Aerospace window manager + Borders (macOS)
@@ -40,6 +38,7 @@ make clean
 
 - `make test` runs syntax checks, linting, safety regression tests, sync smoke tests, and isolated tmux runtime checks.
 - `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
+- For macOS Ghostty, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## tmux Setup
 
@@ -86,7 +85,6 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 - `nvim/` - Neovim configuration
 - `zsh/` - Zsh shell configuration
 - `tmux/` - tmux configuration
-- `ghostty/` - Ghostty config for macOS
 - `ghostty-linux/` - Ghostty config for Linux, including `custom.conf`
 - `aerospace/`, `borders/` - macOS window management
 - `omarchy/` - Linux desktop and Hyprland-related setup (documentation-driven, not `make`)
