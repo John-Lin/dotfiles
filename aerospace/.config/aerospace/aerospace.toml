@@ -100,7 +100,7 @@ automatically-unhide-macos-hidden-apps = true
         reopen
     end tell'
     '''
-    cmd-shift-b = 'exec-and-forget open -n -b org.ladybird.Ladybird'
+    cmd-shift-b = 'exec-and-forget open -b org.ladybird.Ladybird'
     # Start Rex if needed, then bring its window to the current workspace.
     cmd-e = '''exec-and-forget
         set -euo pipefail
@@ -131,20 +131,35 @@ automatically-unhide-macos-hidden-apps = true
     end tell'
     '''
 
-    # Wait for the private window menu to become available on cold launch.
-    cmd-shift-i = '''exec-and-forget osascript -e '
-    tell application id "org.ladybird.Ladybird" to activate
-    tell application "System Events"
-        set privateWindowItem to a reference to menu item "New Private Window" of menu 1 of menu bar item "File" of menu bar 1 of process "Ladybird"
+    # Ignore repeated presses until the private window is visible.
+    cmd-shift-i = '''exec-and-forget lockf -k -s -t 0 "${TMPDIR:?}/aerospace-ladybird-private.lock" osascript -e '
+    -- Activating a running Ladybird with no windows opens a regular window.
+    if application id "org.ladybird.Ladybird" is not running then
+        tell application id "org.ladybird.Ladybird" to activate
+    end if
+    tell application "System Events" to tell process "Ladybird"
+        set privateWindow to a reference to (first window whose name ends with " (Private)")
+        set privateWindowItem to a reference to menu item "New Private Window" of menu 1 of menu bar item "File" of menu bar 1
+        set openingPrivateWindow to false
         repeat 50 times
-            if exists privateWindowItem then
-                click privateWindowItem
+            if exists privateWindow then
+                if not openingPrivateWindow then
+                    if value of attribute "AXMinimized" of privateWindow then
+                        set value of attribute "AXMinimized" of privateWindow to false
+                    end if
+                    set frontmost to true
+                    perform action "AXRaise" of privateWindow
+                end if
                 return
+            end if
+            if not openingPrivateWindow and (exists privateWindowItem) then
+                click privateWindowItem
+                set openingPrivateWindow to true
             end if
             delay 0.1
         end repeat
     end tell
-    error "Ladybird private window menu was not available."' '''
+    error "Ladybird private window was not available."' '''
 
     cmd-shift-m = '''exec-and-forget osascript -e '
     tell application "Youtube Music"
