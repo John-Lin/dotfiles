@@ -1,6 +1,6 @@
 # Dotfiles
 
-Personal dotfiles for macOS and Linux. Tig is managed with [chezmoi](https://www.chezmoi.io/); the other install targets use `make` and GNU Stow.
+Personal dotfiles for macOS and Linux, managed with `make` and `GNU Stow`.
 
 ## Quick Start
 
@@ -39,23 +39,7 @@ make clean
 ```
 
 - `make test` runs syntax checks, linting, safety regression tests, sync smoke tests, and isolated tmux runtime checks.
-- `make clean` removes configurations managed by the Makefile. It leaves the chezmoi-managed `~/.tigrc` alone.
-
-## Tig Setup
-
-On a new machine with chezmoi and Tig installed:
-
-```bash
-chezmoi init https://github.com/John-Lin/dotfiles.git
-chezmoi diff
-chezmoi apply
-```
-
-`.chezmoiroot` limits deployment to `home/`. The only managed target is `~/.tigrc`, installed as a regular file from `home/dot_tigrc`.
-
-If you previously installed Tig with `make sync-tig`, initialize chezmoi without applying and review `chezmoi diff ~/.tigrc` first. If `~/.tigrc` points to this repo's old `tig/.tigrc`, run `make clean-tig` in the old checkout **before updating it**, then run `chezmoi apply ~/.tigrc`. If you already updated the old checkout, the symlink may be dangling; verify where it points before removing it. If `~/.tigrc` is a local file instead, review and preserve any local edits before applying.
-
-Run `chezmoi update` to pull and apply changes. To preview first, run `chezmoi update --apply=false`, then `chezmoi diff` and `chezmoi apply`. To change Tig settings, run `chezmoi edit ~/.tigrc`, then commit and push the source change.
+- `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
 
 ## tmux Setup
 
@@ -101,7 +85,6 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 
 - `nvim/` - Neovim configuration
 - `zsh/` - Zsh shell configuration
-- `home/dot_tigrc` - Tig configuration (chezmoi)
 - `tmux/` - tmux configuration
 - `ghostty/` - Ghostty config for macOS
 - `ghostty-linux/` - Ghostty config for Linux, including `custom.conf`
@@ -136,13 +119,11 @@ Essential:
 - Git
 - Make
 - GNU Stow
-- chezmoi (for Tig and the sync smoke tests)
 - tmux 3.5 or newer
 - Neovim (recent version; current config uses modern built-in LSP APIs)
 - Node.js
 
 Optional:
-- Tig (to use the Tig configuration)
 - Python 3, Go
 - ripgrep, bat, eza, zoxide, fzf
 - bun

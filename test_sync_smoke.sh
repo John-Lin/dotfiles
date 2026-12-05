@@ -53,26 +53,6 @@ assert_file_not_contains() {
 	fi
 }
 
-test_sync_tig() {
-	local home_dir="$1"
-	local -a chezmoi_cmd=(chezmoi --source "$REPO_ROOT" --destination "$home_dir"
-		--config "$home_dir/chezmoi.toml" --cache "$home_dir/chezmoi-cache"
-		--persistent-state "$home_dir/chezmoi.boltdb")
-	: > "$home_dir/chezmoi.toml"
-
-	if [ "$("${chezmoi_cmd[@]}" managed)" != '.tigrc' ]; then
-		printf 'Expected .tigrc to be the only chezmoi target\n' >&2
-		exit 1
-	fi
-
-	"${chezmoi_cmd[@]}" apply
-	if [ ! -f "$home_dir/.tigrc" ] || [ -L "$home_dir/.tigrc" ]; then
-		printf 'Expected a regular Tig configuration file: %s\n' "$home_dir/.tigrc" >&2
-		exit 1
-	fi
-	cmp "$REPO_ROOT/home/dot_tigrc" "$home_dir/.tigrc"
-}
-
 main() (
 	local home_dir
 	home_dir=$(mktemp -d)
@@ -96,8 +76,6 @@ main() (
 	HOME="$home_dir" make sync-zsh
 	assert_symlink_resolves_to "$home_dir/.zshrc" "$REPO_ROOT/zsh/.zshrc"
 	assert_symlink_resolves_to "$home_dir/.p10k.zsh" "$REPO_ROOT/zsh/.p10k.zsh"
-
-	test_sync_tig "$home_dir"
 
 	HOME="$home_dir" make sync-tmux
 	assert_symlink_resolves_to "$home_dir/.config/tmux" "$REPO_ROOT/tmux/.config/tmux"
