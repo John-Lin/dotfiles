@@ -53,7 +53,7 @@ assert_file_not_contains() {
 	fi
 }
 
-main() {
+main() (
 	local home_dir
 	home_dir=$(mktemp -d)
 	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' EXIT
@@ -77,13 +77,10 @@ main() {
 	assert_symlink_resolves_to "$home_dir/.zshrc" "$REPO_ROOT/zsh/.zshrc"
 	assert_symlink_resolves_to "$home_dir/.p10k.zsh" "$REPO_ROOT/zsh/.p10k.zsh"
 
-	HOME="$home_dir" make sync-tig
-	assert_symlink_resolves_to "$home_dir/.tigrc" "$REPO_ROOT/tig/.tigrc"
-
 	HOME="$home_dir" make sync-tmux
 	assert_symlink_resolves_to "$home_dir/.config/tmux" "$REPO_ROOT/tmux/.config/tmux"
 	assert_file_contains "$home_dir/.config/tmux/tmux.conf" 'set -g prefix C-Space'
 	assert_file_not_contains "$home_dir/.config/tmux/tmux.conf" 'set -g prefix C-a'
-}
+)
 
 main "$@"

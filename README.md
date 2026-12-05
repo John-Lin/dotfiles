@@ -27,7 +27,6 @@ Use the corresponding `*-force` target only when you explicitly want to replace 
 ```bash
 make sync-neovim        # Neovim configuration
 make sync-zsh           # Zsh shell configuration
-make sync-tig           # Tig Git interface
 make sync-ghostty       # Ghostty terminal (macOS)
 make sync-ghostty-linux # Ghostty terminal (Linux)
 make sync-tmux          # tmux configuration
@@ -86,7 +85,6 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 
 - `nvim/` - Neovim configuration
 - `zsh/` - Zsh shell configuration
-- `tig/` - Tig configuration
 - `tmux/` - tmux configuration
 - `ghostty/` - Ghostty config for macOS
 - `ghostty-linux/` - Ghostty config for Linux, including `custom.conf`

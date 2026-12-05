@@ -50,7 +50,6 @@ sync:
 	@echo "  make sync-ghostty-linux - Install Ghostty Linux configuration"
 	@echo "  make sync-neovim        - Install Neovim configuration"
 	@echo "  make sync-zsh           - Install Zsh configuration"
-	@echo "  make sync-tig           - Install Tig configuration"
 	@echo "  make sync-tmux          - Install tmux configuration"
 	@echo "  make sync-aerospace     - Install Aerospace configuration"
 
@@ -92,12 +91,6 @@ sync-zsh: require-stow
 	stow -t ~ zsh
 	@echo "✅ Zsh configuration installed"
 
-# Install Tig configuration
-sync-tig: require-stow
-	@echo "🔍 Installing Tig configuration..."
-	stow -t ~ tig
-	@echo "✅ Tig configuration installed"
-
 # Install tmux configuration
 sync-tmux: require-stow
 	@if [ -e ~/.tmux.conf ] || [ -L ~/.tmux.conf ]; then \
@@ -120,12 +113,11 @@ sync-aerospace: require-stow
 
 # Remove all symlinks and configuration directories (with confirmation)
 clean:
-	@echo "⚠️  WARNING: This will remove all dotfile configurations!"
+	@echo "⚠️  WARNING: This will remove configurations managed by this Makefile!"
 	@echo "  - ~/.config/nvim/"
 	@echo "  - ~/.config/ghostty/config"
 	@echo "  - ~/.config/aerospace/aerospace.toml"
 	@echo "  - ~/.config/borders/bordersrc"
-	@echo "  - ~/.tigrc"
 	@echo "  - ~/.config/tmux/"
 	@echo "  - ~/.zshrc, ~/.p10k.zsh"
 	@echo ""
@@ -139,9 +131,8 @@ clean:
 
 # Force clean without confirmation (used by clean target)
 clean-force:
-	@echo "🧹 Removing all configurations..."
+	@echo "🧹 Removing configurations managed by this Makefile..."
 	@$(MAKE) clean-neovim
-	@$(MAKE) clean-tig
 	@$(MAKE) clean-tmux
 	@$(MAKE) clean-zsh
 	@$(MAKE) clean-ghostty
@@ -154,11 +145,6 @@ clean-ghostty:
 	@command -v stow >/dev/null 2>&1 && { stow -D -t ~ ghostty 2>/dev/null || stow -D -t ~ ghostty-linux 2>/dev/null; } || { $(call remove_managed_path,$${HOME}/.config/ghostty/config,$(REPO_ROOT)/ghostty/.config/ghostty/config); $(call remove_managed_path,$${HOME}/.config/ghostty/config,$(REPO_ROOT)/ghostty-linux/.config/ghostty/config); }
 	@$(call remove_managed_path,$${HOME}/.config/ghostty/custom.conf,$(REPO_ROOT)/ghostty-linux/.config/ghostty/custom.conf)
 	@echo "✅ Ghostty configuration removed"
-
-clean-tig:
-	@echo "🧹 Removing Tig configuration..."
-	@command -v stow >/dev/null 2>&1 && stow -D -t ~ tig || { $(call remove_managed_path,$${HOME}/.tigrc,$(REPO_ROOT)/tig/.tigrc); }
-	@echo "✅ Tig configuration removed"
 
 clean-tmux:
 	@echo "🧹 Removing tmux configuration..."
@@ -221,4 +207,4 @@ lint:
 	fi
 	@echo "✅ Linting completed"
 
-.PHONY: all require-stow clean clean-force clean-ghostty clean-neovim clean-zsh clean-tig clean-tmux clean-aerospace sync sync-ghostty sync-ghostty-linux sync-ghostty-linux-force sync-neovim sync-zsh sync-tig sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint
+.PHONY: all require-stow clean clean-force clean-ghostty clean-neovim clean-zsh clean-tmux clean-aerospace sync sync-ghostty sync-ghostty-linux sync-ghostty-linux-force sync-neovim sync-zsh sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint
