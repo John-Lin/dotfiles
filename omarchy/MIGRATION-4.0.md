@@ -658,5 +658,4 @@ displays are no longer in use, so there was nothing worth translating.
 
 There is no `make` target for any of this, and there never was: `omarchy/` was
 always copied by hand. Configuring a machine means following this document, not
-running `make`. The one adjacent target, `sync-ghostty-linux`, installs
-`ghostty-linux/.config/ghostty/custom.conf` and is unrelated to Omarchy.
+running `make`. Follow the [Linux Ghostty setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#load-the-ghostty-settings-on-linux) to install `custom.conf` without replacing Omarchy's main Ghostty config.

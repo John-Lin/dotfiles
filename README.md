@@ -18,19 +18,15 @@ make sync-neovim
 make sync-tmux
 ```
 
-Most sync targets fail fast if the destination already contains unmanaged files or symlinks.
-Use the corresponding `*-force` target only when you explicitly want to replace local contents.
+If a sync target stops on an unmanaged file or symlink, review the conflict before moving the existing path and retrying.
 
 ## Common Commands
 
 ```bash
 make sync-neovim        # Neovim configuration
 make sync-zsh           # Zsh shell configuration
-make sync-ghostty-linux # Ghostty terminal (Linux)
 make sync-tmux          # tmux configuration
 make sync-aerospace     # Aerospace window manager + Borders (macOS)
-
-make sync-ghostty-linux-force
 
 make test
 make clean
@@ -38,7 +34,7 @@ make clean
 
 - `make test` runs syntax checks, linting, safety regression tests, sync smoke tests, and isolated tmux runtime checks.
 - `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
-- For macOS Ghostty, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
+- For Ghostty, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## tmux Setup
 
@@ -85,7 +81,7 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 - `nvim/` - Neovim configuration
 - `zsh/` - Zsh shell configuration
 - `tmux/` - tmux configuration
-- `ghostty-linux/` - Ghostty config for Linux, including `custom.conf`
+- `ghostty-linux/` - reference Ghostty config for Linux; no Make target installs it
 - `aerospace/`, `borders/` - macOS window management
 - `omarchy/` - Linux desktop and Hyprland-related setup (documentation-driven, not `make`)
 
