@@ -2,7 +2,7 @@
 
 ## Shell
 
-On an Apple Silicon Mac, follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#choose-what-to-sync-on-each-machine) to opt in to `~/.zshrc` and `~/.p10k.zsh`.
+On macOS, follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#choose-what-to-sync-on-each-machine) to opt in to `~/.zshrc` and `~/.p10k.zsh`.
 
 Machine-specific secrets and overrides should go in:
 
