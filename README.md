@@ -15,7 +15,6 @@ make sync
 # Common installs
 make sync-zsh
 make sync-neovim
-make sync-tmux
 ```
 
 If a sync target stops on an unmanaged file or symlink, review the conflict before moving the existing path and retrying.
@@ -25,23 +24,18 @@ If a sync target stops on an unmanaged file or symlink, review the conflict befo
 ```bash
 make sync-neovim        # Neovim configuration
 make sync-zsh           # Zsh shell configuration
-make sync-tmux          # tmux configuration
 
 make test
 make clean
 ```
 
-- `make test` runs syntax checks, linting, safety regression tests, sync smoke tests, and isolated tmux runtime checks.
+- `make test` runs syntax checks, linting, safety regression tests, and sync smoke tests.
 - `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
 - For Ghostty, AeroSpace, and Borders, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## tmux Setup
 
-Install the tmux config with:
-
-```bash
-make sync-tmux
-```
+On macOS, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 The configuration uses native tmux and Ghostty features and has no plugin-manager dependency. Ghostty remains the outer terminal and sets `TERM=xterm-ghostty`, while applications inside tmux use `TERM=tmux-256color`, following the [Ghostty terminfo documentation](https://ghostty.org/docs/help/terminfo) and [tmux FAQ](https://github.com/tmux/tmux/wiki/FAQ). Ghostty's terminfo already advertises its capabilities to tmux, so no terminal override is needed.
 
@@ -79,7 +73,6 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 
 - `nvim/` - Neovim configuration
 - `zsh/` - Zsh shell configuration
-- `tmux/` - tmux configuration
 - `ghostty-linux/` - reference Ghostty config for Linux; no Make target installs it
 - `omarchy/` - Linux desktop and Hyprland-related setup (documentation-driven, not `make`)
 
@@ -110,7 +103,6 @@ Essential:
 - Git
 - Make
 - GNU Stow
-- tmux 3.5 or newer
 - Neovim (recent version; current config uses modern built-in LSP APIs)
 - Node.js
 

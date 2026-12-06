@@ -25,45 +25,12 @@ assert_dir_exists() {
 	fi
 }
 
-assert_path_absent() {
-	if [ -e "$1" ] || [ -L "$1" ]; then
-		printf 'Expected path to be absent: %s\n' "$1" >&2
-		exit 1
-	fi
-}
-
 assert_contains() {
 	local file="$1"
 	local expected="$2"
 
 	if ! grep -Fq "$expected" "$file"; then
 		printf 'Expected %s to contain: %s\n' "$file" "$expected" >&2
-		exit 1
-	fi
-}
-
-assert_symlink_resolves_to() {
-	local path="$1"
-	local expected="$2"
-
-	if [ ! -L "$path" ]; then
-		printf 'Expected symlink: %s\n' "$path" >&2
-		exit 1
-	fi
-
-	if [ "$(realpath "$path")" != "$expected" ]; then
-		printf 'Expected %s to resolve to %s\n' "$path" "$expected" >&2
-		exit 1
-	fi
-}
-
-assert_make_fails() {
-	local home_dir="$1"
-	shift
-
-	if HOME="$home_dir" make "$@" >"$TEST_OUTPUT" 2>&1; then
-		printf 'Expected make %s to fail\n' "$*" >&2
-		cat "$TEST_OUTPUT" >&2
 		exit 1
 	fi
 }
@@ -97,64 +64,10 @@ test_clean_zsh_preserves_unmanaged_files_without_stow() {
 	assert_contains "$home_dir/.p10k.zsh" 'keep me too'
 }
 
-test_sync_tmux_rejects_legacy_config() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	printf 'keep me\n' >"$home_dir/.tmux.conf"
-
-	assert_make_fails "$home_dir" sync-tmux
-	assert_file_exists "$home_dir/.tmux.conf"
-	assert_contains "$home_dir/.tmux.conf" 'keep me'
-}
-
-test_clean_tmux_preserves_unmanaged_config_without_stow() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	mkdir -p "$home_dir/.config/tmux"
-	printf 'keep me\n' >"$home_dir/.config/tmux/tmux.conf"
-
-	PATH="/usr/bin:/bin" HOME="$home_dir" make clean-tmux >"$TEST_OUTPUT" 2>&1
-	assert_file_exists "$home_dir/.config/tmux/tmux.conf"
-	assert_contains "$home_dir/.config/tmux/tmux.conf" 'keep me'
-}
-
-test_clean_tmux_removes_relative_stow_link_without_stow() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	mkdir -p "$home_dir/.config"
-	HOME="$home_dir" stow -t "$home_dir" tmux
-	assert_file_exists "$home_dir/.config/tmux/tmux.conf"
-
-	PATH="/usr/bin:/bin" HOME="$home_dir" make clean-tmux >"$TEST_OUTPUT" 2>&1
-	assert_path_absent "$home_dir/.config/tmux"
-}
-
-test_clean_tmux_removes_folded_config_link_without_stow() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	HOME="$home_dir" stow -t "$home_dir" tmux
-	assert_symlink_resolves_to "$home_dir/.config" "$REPO_ROOT/tmux/.config"
-
-	PATH="/usr/bin:/bin" HOME="$home_dir" make clean-tmux >"$TEST_OUTPUT" 2>&1
-	assert_path_absent "$home_dir/.config"
-}
-
 main() {
 	cd "$REPO_ROOT"
 	test_clean_neovim_preserves_unmanaged_directory_without_stow
 	test_clean_zsh_preserves_unmanaged_files_without_stow
-	test_sync_tmux_rejects_legacy_config
-	test_clean_tmux_preserves_unmanaged_config_without_stow
-	test_clean_tmux_removes_relative_stow_link_without_stow
-	test_clean_tmux_removes_folded_config_link_without_stow
 }
 
 main "$@"

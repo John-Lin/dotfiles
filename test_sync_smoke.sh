@@ -61,8 +61,7 @@ main() (
 	cd "$REPO_ROOT"
 
 	assert_file_not_contains "$REPO_ROOT/README.md" 'Neovim 0.8+'
-	assert_file_contains "$REPO_ROOT/.github/workflows/ci.yml" 'sudo apt-get install -y stow tmux'
-	assert_file_contains "$REPO_ROOT/.github/workflows/ci.yml" 'make test-tmux-config'
+	assert_file_contains "$REPO_ROOT/.github/workflows/ci.yml" 'sudo apt-get install -y stow'
 	assert_file_contains "$REPO_ROOT/ghostty-linux/.config/ghostty/config" 'ssh-env,no-ssh-terminfo'
 	assert_file_contains "$REPO_ROOT/zsh/.zshrc" 'shell-integration/zsh/ghostty-integration'
 	assert_file_contains "$REPO_ROOT/docs/shell.md" 'TERM=xterm-256color'
@@ -75,11 +74,6 @@ main() (
 	HOME="$home_dir" make sync-zsh
 	assert_symlink_resolves_to "$home_dir/.zshrc" "$REPO_ROOT/zsh/.zshrc"
 	assert_symlink_resolves_to "$home_dir/.p10k.zsh" "$REPO_ROOT/zsh/.p10k.zsh"
-
-	HOME="$home_dir" make sync-tmux
-	assert_symlink_resolves_to "$home_dir/.config/tmux" "$REPO_ROOT/tmux/.config/tmux"
-	assert_file_contains "$home_dir/.config/tmux/tmux.conf" 'set -g prefix C-Space'
-	assert_file_not_contains "$home_dir/.config/tmux/tmux.conf" 'set -g prefix C-a'
 )
 
 main "$@"
