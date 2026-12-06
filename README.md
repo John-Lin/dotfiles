@@ -13,7 +13,6 @@ cd ~/dotfiles
 make sync
 
 # Common installs
-make sync-zsh
 make sync-neovim
 ```
 
@@ -23,7 +22,6 @@ If a sync target stops on an unmanaged file or symlink, review the conflict befo
 
 ```bash
 make sync-neovim        # Neovim configuration
-make sync-zsh           # Zsh shell configuration
 
 make test
 make clean
@@ -31,7 +29,7 @@ make clean
 
 - `make test` runs syntax checks, linting, safety regression tests, and sync smoke tests.
 - `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
-- For Ghostty, AeroSpace, and Borders, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
+- For Ghostty, AeroSpace, Borders, and Zsh, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## tmux Setup
 
@@ -72,14 +70,12 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 ## Repo Layout
 
 - `nvim/` - Neovim configuration
-- `zsh/` - Zsh shell configuration
 - `ghostty-linux/` - reference Ghostty config for Linux; no Make target installs it
 - `omarchy/` - Linux desktop and Hyprland-related setup (documentation-driven, not `make`)
 
 ## Platform Notes
 
 - This repo is portable enough for personal reuse, but it is still opinionated and machine-specific in places.
-- `zsh/.zshrc` still assumes a macOS/Homebrew-oriented toolchain.
 - `omarchy/` is Linux-specific and includes Arch-oriented setup.
 - Put machine-specific secrets and overrides in `~/.zshrc.local`.
 

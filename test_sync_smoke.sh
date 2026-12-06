@@ -18,21 +18,6 @@ assert_not_exists() {
 	fi
 }
 
-assert_symlink_resolves_to() {
-	local path="$1"
-	local expected="$2"
-
-	if [ ! -L "$path" ]; then
-		printf 'Expected symlink: %s\n' "$path" >&2
-		exit 1
-	fi
-
-	if [ "$(realpath "$path")" != "$expected" ]; then
-		printf 'Expected %s to resolve to %s\n' "$path" "$expected" >&2
-		exit 1
-	fi
-}
-
 assert_file_contains() {
 	local path="$1"
 	local needle="$2"
@@ -63,17 +48,12 @@ main() (
 	assert_file_not_contains "$REPO_ROOT/README.md" 'Neovim 0.8+'
 	assert_file_contains "$REPO_ROOT/.github/workflows/ci.yml" 'sudo apt-get install -y stow'
 	assert_file_contains "$REPO_ROOT/ghostty-linux/.config/ghostty/config" 'ssh-env,no-ssh-terminfo'
-	assert_file_contains "$REPO_ROOT/zsh/.zshrc" 'shell-integration/zsh/ghostty-integration'
 	assert_file_contains "$REPO_ROOT/docs/shell.md" 'TERM=xterm-256color'
 	assert_file_not_contains "$REPO_ROOT/docs/shell.md" 'infocmp -x xterm-ghostty'
 	assert_not_exists "$REPO_ROOT/xterm-ghostty.terminfo"
 
 	HOME="$home_dir" make sync-neovim
 	assert_exists "$home_dir/.config/nvim/init.lua"
-
-	HOME="$home_dir" make sync-zsh
-	assert_symlink_resolves_to "$home_dir/.zshrc" "$REPO_ROOT/zsh/.zshrc"
-	assert_symlink_resolves_to "$home_dir/.p10k.zsh" "$REPO_ROOT/zsh/.p10k.zsh"
 )
 
 main "$@"

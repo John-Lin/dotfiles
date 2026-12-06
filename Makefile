@@ -30,7 +30,6 @@ require-stow:
 sync:
 	@echo "⚠️  Please specify which configuration to install:"
 	@echo "  make sync-neovim        - Install Neovim configuration"
-	@echo "  make sync-zsh           - Install Zsh configuration"
 
 # Install Neovim configuration
 sync-neovim: require-stow
@@ -38,17 +37,10 @@ sync-neovim: require-stow
 	stow -t ~ nvim
 	@echo "✅ Neovim configuration installed"
 
-# Install Zsh configuration
-sync-zsh: require-stow
-	@echo "🐚 Installing Zsh configuration..."
-	stow -t ~ zsh
-	@echo "✅ Zsh configuration installed"
-
 # Remove all symlinks and configuration directories (with confirmation)
 clean:
 	@echo "⚠️  WARNING: This will remove configurations managed by this Makefile!"
 	@echo "  - ~/.config/nvim/"
-	@echo "  - ~/.zshrc, ~/.p10k.zsh"
 	@echo ""
 	@read -p "Are you sure? [y/N] " -n 1 -r; \
 	echo ""; \
@@ -62,7 +54,6 @@ clean:
 clean-force:
 	@echo "🧹 Removing configurations managed by this Makefile..."
 	@$(MAKE) clean-neovim
-	@$(MAKE) clean-zsh
 	@echo "✅ All configurations removed"
 
 # Individual clean targets
@@ -70,11 +61,6 @@ clean-neovim:
 	@echo "🧹 Removing Neovim configuration..."
 	@command -v stow >/dev/null 2>&1 && stow -D -t ~ nvim || { $(call remove_managed_path,$${HOME}/.config/nvim,$(REPO_ROOT)/nvim/.config/nvim); }
 	@echo "✅ Neovim configuration removed"
-
-clean-zsh:
-	@echo "🧹 Removing Zsh configuration..."
-	@command -v stow >/dev/null 2>&1 && stow -D -t ~ zsh || { $(call remove_managed_path,$${HOME}/.zshrc,$(REPO_ROOT)/zsh/.zshrc); $(call remove_managed_path,$${HOME}/.p10k.zsh,$(REPO_ROOT)/zsh/.p10k.zsh); }
-	@echo "✅ Zsh configuration removed"
 
 # Test commands
 test: check-syntax lint test-safety test-sync-smoke
@@ -113,4 +99,4 @@ lint:
 	fi
 	@echo "✅ Linting completed"
 
-.PHONY: all require-stow clean clean-force clean-neovim clean-zsh sync sync-neovim sync-zsh test test-safety test-sync-smoke check-syntax lint
+.PHONY: all require-stow clean clean-force clean-neovim sync sync-neovim test test-safety test-sync-smoke check-syntax lint

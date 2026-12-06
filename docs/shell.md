@@ -2,15 +2,7 @@
 
 ## Shell
 
-Zsh config is installed with:
-
-```bash
-make sync-zsh
-```
-
-Tracked shell files:
-- `zsh/.zshrc`
-- `zsh/.p10k.zsh`
+On an Apple Silicon Mac, follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#choose-what-to-sync-on-each-machine) to opt in to `~/.zshrc` and `~/.p10k.zsh`.
 
 Machine-specific secrets and overrides should go in:
 
@@ -18,7 +10,7 @@ Machine-specific secrets and overrides should go in:
 ~/.zshrc.local
 ```
 
-`zsh/.zshrc` sources `~/.zshrc.local` automatically when it exists.
+`~/.zshrc` sources `~/.zshrc.local` when the local file exists. Keep `~/.zshenv` on the machine.
 
 ## Common Aliases
 

@@ -49,25 +49,9 @@ test_clean_neovim_preserves_unmanaged_directory_without_stow() {
 	assert_contains "$home_dir/.config/nvim/init.lua" 'keep me'
 }
 
-test_clean_zsh_preserves_unmanaged_files_without_stow() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	printf 'keep me\n' >"$home_dir/.zshrc"
-	printf 'keep me too\n' >"$home_dir/.p10k.zsh"
-
-	PATH="/usr/bin:/bin" HOME="$home_dir" make clean-zsh >"$TEST_OUTPUT" 2>&1
-	assert_file_exists "$home_dir/.zshrc"
-	assert_file_exists "$home_dir/.p10k.zsh"
-	assert_contains "$home_dir/.zshrc" 'keep me'
-	assert_contains "$home_dir/.p10k.zsh" 'keep me too'
-}
-
 main() {
 	cd "$REPO_ROOT"
 	test_clean_neovim_preserves_unmanaged_directory_without_stow
-	test_clean_zsh_preserves_unmanaged_files_without_stow
 }
 
 main "$@"
