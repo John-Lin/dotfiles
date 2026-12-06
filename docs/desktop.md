@@ -2,7 +2,7 @@
 
 ## AeroSpace and Borders
 
-On macOS, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme). If you already use Stow, follow the [AeroSpace and Borders migration steps](https://github.com/John-Lin/chezmoi-dotfiles#migrate-aerospace-and-borders-from-stow).
+On macOS, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## Omarchy / Hyprland
 

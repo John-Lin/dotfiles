@@ -41,7 +41,11 @@ Machine-specific secrets and overrides should go in:
 
 Follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme) on macOS and Linux.
 
-On Linux, chezmoi installs only `~/.config/ghostty/custom.conf`. Keep the main `~/.config/ghostty/config` under Omarchy or local control. Use `ghostty-linux/.config/ghostty/config` as a reference if you need a main config. The Makefile no longer installs or removes Ghostty files.
+On Linux, chezmoi installs only `~/.config/ghostty/custom.conf`. Keep the main `~/.config/ghostty/config` under Omarchy or local control. If the main config does not already load `custom.conf`, add this line at the end:
+
+	config-file = ?"~/.config/ghostty/custom.conf"
+
+If `~/.config` or `~/.config/ghostty` is a symlink, chezmoi skips Ghostty. Use `ghostty-linux/.config/ghostty/config` as a reference if you need a main config. The Makefile no longer installs or removes Ghostty files.
 
 ## Alacritty
 
