@@ -31,7 +31,6 @@ sync:
 	@echo "⚠️  Please specify which configuration to install:"
 	@echo "  make sync-neovim        - Install Neovim configuration"
 	@echo "  make sync-zsh           - Install Zsh configuration"
-	@echo "  make sync-tmux          - Install tmux configuration"
 
 # Install Neovim configuration
 sync-neovim: require-stow
@@ -45,22 +44,10 @@ sync-zsh: require-stow
 	stow -t ~ zsh
 	@echo "✅ Zsh configuration installed"
 
-# Install tmux configuration
-sync-tmux: require-stow
-	@if [ -e ~/.tmux.conf ] || [ -L ~/.tmux.conf ]; then \
-		echo "❌ ~/.tmux.conf takes precedence over ~/.config/tmux/tmux.conf"; \
-		echo "   Move or remove it before installing this configuration"; \
-		exit 1; \
-	fi
-	@echo "🧩 Installing tmux configuration..."
-	stow -t ~ tmux
-	@echo "✅ tmux configuration installed"
-
 # Remove all symlinks and configuration directories (with confirmation)
 clean:
 	@echo "⚠️  WARNING: This will remove configurations managed by this Makefile!"
 	@echo "  - ~/.config/nvim/"
-	@echo "  - ~/.config/tmux/"
 	@echo "  - ~/.zshrc, ~/.p10k.zsh"
 	@echo ""
 	@read -p "Are you sure? [y/N] " -n 1 -r; \
@@ -75,16 +62,10 @@ clean:
 clean-force:
 	@echo "🧹 Removing configurations managed by this Makefile..."
 	@$(MAKE) clean-neovim
-	@$(MAKE) clean-tmux
 	@$(MAKE) clean-zsh
 	@echo "✅ All configurations removed"
 
 # Individual clean targets
-clean-tmux:
-	@echo "🧹 Removing tmux configuration..."
-	@command -v stow >/dev/null 2>&1 && stow -D -t ~ tmux || { $(call remove_managed_path,$${HOME}/.config,$(REPO_ROOT)/tmux/.config,quiet); $(call remove_managed_path,$${HOME}/.config/tmux,$(REPO_ROOT)/tmux/.config/tmux); $(call remove_managed_path,$${HOME}/.config/tmux/tmux.conf,$(REPO_ROOT)/tmux/.config/tmux/tmux.conf); }
-	@echo "✅ tmux configuration removed"
-
 clean-neovim:
 	@echo "🧹 Removing Neovim configuration..."
 	@command -v stow >/dev/null 2>&1 && stow -D -t ~ nvim || { $(call remove_managed_path,$${HOME}/.config/nvim,$(REPO_ROOT)/nvim/.config/nvim); }
@@ -96,7 +77,7 @@ clean-zsh:
 	@echo "✅ Zsh configuration removed"
 
 # Test commands
-test: check-syntax lint test-safety test-sync-smoke test-tmux-config
+test: check-syntax lint test-safety test-sync-smoke
 	@echo "✅ All checks passed!"
 
 test-safety:
@@ -104,9 +85,6 @@ test-safety:
 
 test-sync-smoke:
 	@bash "./test_sync_smoke.sh"
-
-test-tmux-config:
-	@bash "./test_tmux_config.sh"
 
 # Check syntax of configuration files
 check-syntax:
@@ -135,4 +113,4 @@ lint:
 	fi
 	@echo "✅ Linting completed"
 
-.PHONY: all require-stow clean clean-force clean-neovim clean-zsh clean-tmux sync sync-neovim sync-zsh sync-tmux test test-safety test-sync-smoke test-tmux-config check-syntax lint
+.PHONY: all require-stow clean clean-force clean-neovim clean-zsh sync sync-neovim sync-zsh test test-safety test-sync-smoke check-syntax lint
