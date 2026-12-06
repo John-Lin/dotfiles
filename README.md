@@ -1,35 +1,8 @@
 # Dotfiles
 
-Personal dotfiles for macOS and Linux, managed with `make` and `GNU Stow`.
+Reference dotfiles and setup notes for macOS and Linux.
 
-## Quick Start
-
-```bash
-# Clone the repository
-git clone https://github.com/John-Lin/dotfiles ~/dotfiles
-cd ~/dotfiles
-
-# Show available install targets
-make sync
-
-# Common installs
-make sync-neovim
-```
-
-If a sync target stops on an unmanaged file or symlink, review the conflict before moving the existing path and retrying.
-
-## Common Commands
-
-```bash
-make sync-neovim        # Neovim configuration
-
-make test
-make clean
-```
-
-- `make test` runs syntax checks, linting, safety regression tests, and sync smoke tests.
-- `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
-- For Ghostty, AeroSpace, Borders, and Zsh, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
+For Tig, Ghostty, AeroSpace, Borders, tmux, Zsh, and Neovim, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## tmux Setup
 
@@ -41,23 +14,11 @@ tmux 3.5 or newer is required for CSI-u extended-key reporting, which is enabled
 
 After installing the configuration, reload Ghostty and start a new tmux server to apply the keyboard settings. Save your work before closing existing sessions.
 
-## Neovim Plugin Sync
-
-The lazy.nvim lockfile workflow runs every Monday at 00:17 UTC and can also be run manually from GitHub Actions. When its PR is merged, pull the repo and then sync your local plugin installs to the updated lockfile:
-
-```bash
-git pull
-nvim --headless "+Lazy! restore" +qa
-```
-
-Inside Neovim you can do the same thing with `:Lazy` and then press `R`.
-Use restore here, not update: `restore` matches your local plugins to `lazy-lock.json`, while `update` moves plugins forward and rewrites the lockfile.
-
 ## GitHub Actions Dependencies
 
 GitHub's [gh-actions-lock](https://github.com/github/gh-actions-lock) extension pins workflow actions to exact commits in `.github/workflows/actions.lock`. The `verify-lockfile` workflow checks it on every pull request and on pushes to `master` or `main`.
 
-After adding a workflow or changing a `uses:` reference, regenerate and verify the lockfile from the repository root with an authenticated GitHub CLI:
+After adding or removing a workflow or changing a `uses:` reference, regenerate and verify the lockfile from the repository root with an authenticated GitHub CLI:
 
 ```bash
 gh extension install github/gh-actions-lock # first time only
@@ -69,9 +30,8 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 
 ## Repo Layout
 
-- `nvim/` - Neovim configuration
-- `ghostty-linux/` - reference Ghostty config for Linux; no Make target installs it
-- `omarchy/` - Linux desktop and Hyprland-related setup (documentation-driven, not `make`)
+- `ghostty-linux/` - reference Ghostty config for Linux
+- `omarchy/` - setup notes for Omarchy and Hyprland
 
 ## Platform Notes
 
@@ -91,22 +51,6 @@ Claude Code, OpenCode, ccstatusline, and pi config now live in a separate repo:
 - `docs/desktop.md` - Aerospace, Borders, Omarchy, and Linux desktop notes
 - `omarchy/MIGRATION-4.0.md` - configuring an Omarchy 4.x machine
 - `omarchy/fix-brcmfmac/README.md` - Broadcom Wi-Fi workaround
-
-## Requirements
-
-Essential:
-- macOS or Linux
-- Git
-- Make
-- GNU Stow
-- Neovim (recent version; current config uses modern built-in LSP APIs)
-- Node.js
-
-Optional:
-- Python 3, Go
-- ripgrep, bat, eza, zoxide, fzf
-- bun
-- Ghostty
 
 ## License
 
