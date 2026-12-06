@@ -1,19 +1,8 @@
 # Desktop And Platform-Specific Config
 
-## Aerospace And Borders
+## AeroSpace and Borders
 
-macOS window-management config lives in:
-
-- `aerospace/.config/aerospace/aerospace.toml`
-- `borders/.config/borders/bordersrc`
-
-Install with:
-
-```bash
-make sync-aerospace
-```
-
-These configs are macOS-specific and include `osascript`-based workflows.
+On macOS, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## Omarchy / Hyprland
 
@@ -39,6 +28,5 @@ Notes:
 This repo supports both macOS and Linux, but several areas are intentionally machine- or OS-specific:
 
 - `zsh/` assumes a macOS/Homebrew-oriented environment in several places
-- `aerospace/` and `borders/` only make sense on macOS
 - `omarchy/` is Linux-specific and includes Arch-oriented assumptions
 - terminal configs differ between macOS and Linux

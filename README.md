@@ -26,7 +26,6 @@ If a sync target stops on an unmanaged file or symlink, review the conflict befo
 make sync-neovim        # Neovim configuration
 make sync-zsh           # Zsh shell configuration
 make sync-tmux          # tmux configuration
-make sync-aerospace     # Aerospace window manager + Borders (macOS)
 
 make test
 make clean
@@ -34,7 +33,7 @@ make clean
 
 - `make test` runs syntax checks, linting, safety regression tests, sync smoke tests, and isolated tmux runtime checks.
 - `make clean` removes repo-managed symlinks and generated files while preserving unmanaged local files.
-- For Ghostty, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
+- For Ghostty, AeroSpace, and Borders, use the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#readme).
 
 ## tmux Setup
 
@@ -82,14 +81,12 @@ Commit the generated lockfile alongside the workflow changes; do not edit it by 
 - `zsh/` - Zsh shell configuration
 - `tmux/` - tmux configuration
 - `ghostty-linux/` - reference Ghostty config for Linux; no Make target installs it
-- `aerospace/`, `borders/` - macOS window management
 - `omarchy/` - Linux desktop and Hyprland-related setup (documentation-driven, not `make`)
 
 ## Platform Notes
 
 - This repo is portable enough for personal reuse, but it is still opinionated and machine-specific in places.
 - `zsh/.zshrc` still assumes a macOS/Homebrew-oriented toolchain.
-- `aerospace/` and `borders/` are macOS-specific.
 - `omarchy/` is Linux-specific and includes Arch-oriented setup.
 - Put machine-specific secrets and overrides in `~/.zshrc.local`.
 

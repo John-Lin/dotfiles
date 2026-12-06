@@ -32,7 +32,6 @@ sync:
 	@echo "  make sync-neovim        - Install Neovim configuration"
 	@echo "  make sync-zsh           - Install Zsh configuration"
 	@echo "  make sync-tmux          - Install tmux configuration"
-	@echo "  make sync-aerospace     - Install Aerospace configuration"
 
 # Install Neovim configuration
 sync-neovim: require-stow
@@ -57,21 +56,10 @@ sync-tmux: require-stow
 	stow -t ~ tmux
 	@echo "✅ tmux configuration installed"
 
-# Install Aerospace configuration (includes Borders)
-sync-aerospace: require-stow
-	@echo "🚀 Installing Aerospace configuration..."
-	stow -t ~ aerospace
-	@echo "✅ Aerospace configuration installed"
-	@echo "🔳 Installing Borders configuration..."
-	stow -t ~ borders
-	@echo "✅ Borders configuration installed"
-
 # Remove all symlinks and configuration directories (with confirmation)
 clean:
 	@echo "⚠️  WARNING: This will remove configurations managed by this Makefile!"
 	@echo "  - ~/.config/nvim/"
-	@echo "  - ~/.config/aerospace/aerospace.toml"
-	@echo "  - ~/.config/borders/bordersrc"
 	@echo "  - ~/.config/tmux/"
 	@echo "  - ~/.zshrc, ~/.p10k.zsh"
 	@echo ""
@@ -89,7 +77,6 @@ clean-force:
 	@$(MAKE) clean-neovim
 	@$(MAKE) clean-tmux
 	@$(MAKE) clean-zsh
-	@$(MAKE) clean-aerospace
 	@echo "✅ All configurations removed"
 
 # Individual clean targets
@@ -107,12 +94,6 @@ clean-zsh:
 	@echo "🧹 Removing Zsh configuration..."
 	@command -v stow >/dev/null 2>&1 && stow -D -t ~ zsh || { $(call remove_managed_path,$${HOME}/.zshrc,$(REPO_ROOT)/zsh/.zshrc); $(call remove_managed_path,$${HOME}/.p10k.zsh,$(REPO_ROOT)/zsh/.p10k.zsh); }
 	@echo "✅ Zsh configuration removed"
-
-clean-aerospace:
-	@echo "🧹 Removing Aerospace configuration..."
-	@command -v stow >/dev/null 2>&1 && { stow -D -t ~ aerospace; stow -D -t ~ borders; } || { $(call remove_managed_path,$${HOME}/.config/aerospace/aerospace.toml,$(REPO_ROOT)/aerospace/.config/aerospace/aerospace.toml); $(call remove_managed_path,$${HOME}/.config/borders/bordersrc,$(REPO_ROOT)/borders/.config/borders/bordersrc); }
-	@echo "✅ Aerospace configuration removed"
-	@echo "✅ Borders configuration removed"
 
 # Test commands
 test: check-syntax lint test-safety test-sync-smoke test-tmux-config
@@ -154,4 +135,4 @@ lint:
 	fi
 	@echo "✅ Linting completed"
 
-.PHONY: all require-stow clean clean-force clean-neovim clean-zsh clean-tmux clean-aerospace sync sync-neovim sync-zsh sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint
+.PHONY: all require-stow clean clean-force clean-neovim clean-zsh clean-tmux sync sync-neovim sync-zsh sync-tmux test test-safety test-sync-smoke test-tmux-config check-syntax lint
