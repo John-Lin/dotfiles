@@ -6,23 +6,6 @@ SHELL := /bin/bash
 
 REPO_ROOT := $(abspath $(CURDIR))
 
-define ensure_safe_symlink
-target="$(1)"; source="$(2)"; force_hint="$(3)"; \
-if [ -L "$$target" ]; then \
-	current="$$(readlink "$$target")"; \
-	if [ "$$current" != "$$source" ]; then \
-		echo "❌ $$target points to $$current"; \
-		echo "   Expected: $$source"; \
-		echo "   Remove it manually or run make $$force_hint"; \
-		exit 1; \
-	fi; \
-elif [ -e "$$target" ]; then \
-	echo "❌ $$target already exists and is not a symlink managed by this repo"; \
-	echo "   Move it away manually or run make $$force_hint"; \
-	exit 1; \
-fi
-endef
-
 define remove_managed_path
 target="$(1)"; source="$(2)"; quiet_non_symlink="$(3)"; \
 if [ -L "$$target" ]; then \
@@ -46,31 +29,10 @@ require-stow:
 # Install all dotfiles (removed automatic installation)
 sync:
 	@echo "⚠️  Please specify which configuration to install:"
-	@echo "  make sync-ghostty-linux - Install Ghostty Linux configuration"
 	@echo "  make sync-neovim        - Install Neovim configuration"
 	@echo "  make sync-zsh           - Install Zsh configuration"
 	@echo "  make sync-tmux          - Install tmux configuration"
 	@echo "  make sync-aerospace     - Install Aerospace configuration"
-
-# Install Ghostty configuration (Linux specific)
-sync-ghostty-linux: require-stow
-	@echo "🐧 Installing Ghostty configuration for Linux..."
-	@if [ -f ~/.config/ghostty/config ]; then \
-		echo "  ~/.config/ghostty/config already exists, only installing custom.conf..."; \
-		mkdir -p ~/.config/ghostty; \
-		$(call ensure_safe_symlink,$${HOME}/.config/ghostty/custom.conf,$(REPO_ROOT)/ghostty-linux/.config/ghostty/custom.conf,sync-ghostty-linux-force); \
-		ln -snf "$(REPO_ROOT)/ghostty-linux/.config/ghostty/custom.conf" "$${HOME}/.config/ghostty/custom.conf"; \
-	else \
-		echo "  ~/.config/ghostty/config does not exist, installing full configuration..."; \
-		stow -t ~ ghostty-linux; \
-	fi
-	@echo "✅ Ghostty Linux configuration installed"
-
-sync-ghostty-linux-force: require-stow
-	@echo "🐧 Installing Ghostty configuration for Linux (force)..."
-	@mkdir -p ~/.config/ghostty
-	@rm -rf ~/.config/ghostty/custom.conf
-	@$(MAKE) sync-ghostty-linux
 
 # Install Neovim configuration
 sync-neovim: require-stow
@@ -108,7 +70,6 @@ sync-aerospace: require-stow
 clean:
 	@echo "⚠️  WARNING: This will remove configurations managed by this Makefile!"
 	@echo "  - ~/.config/nvim/"
-	@echo "  - ~/.config/ghostty/{config,custom.conf} (Linux Stow package only)"
 	@echo "  - ~/.config/aerospace/aerospace.toml"
 	@echo "  - ~/.config/borders/bordersrc"
 	@echo "  - ~/.config/tmux/"
@@ -128,17 +89,10 @@ clean-force:
 	@$(MAKE) clean-neovim
 	@$(MAKE) clean-tmux
 	@$(MAKE) clean-zsh
-	@$(MAKE) clean-ghostty
 	@$(MAKE) clean-aerospace
 	@echo "✅ All configurations removed"
 
 # Individual clean targets
-clean-ghostty:
-	@echo "🧹 Removing Ghostty Linux configuration..."
-	@command -v stow >/dev/null 2>&1 && stow -D -t ~ ghostty-linux 2>/dev/null || { $(call remove_managed_path,$${HOME}/.config,$(REPO_ROOT)/ghostty-linux/.config,quiet); $(call remove_managed_path,$${HOME}/.config/ghostty,$(REPO_ROOT)/ghostty-linux/.config/ghostty,quiet); $(call remove_managed_path,$${HOME}/.config/ghostty/config,$(REPO_ROOT)/ghostty-linux/.config/ghostty/config); }
-	@$(call remove_managed_path,$${HOME}/.config/ghostty/custom.conf,$(REPO_ROOT)/ghostty-linux/.config/ghostty/custom.conf)
-	@echo "✅ Ghostty Linux configuration removed"
-
 clean-tmux:
 	@echo "🧹 Removing tmux configuration..."
 	@command -v stow >/dev/null 2>&1 && stow -D -t ~ tmux || { $(call remove_managed_path,$${HOME}/.config,$(REPO_ROOT)/tmux/.config,quiet); $(call remove_managed_path,$${HOME}/.config/tmux,$(REPO_ROOT)/tmux/.config/tmux); $(call remove_managed_path,$${HOME}/.config/tmux/tmux.conf,$(REPO_ROOT)/tmux/.config/tmux/tmux.conf); }
@@ -200,4 +154,4 @@ lint:
 	fi
 	@echo "✅ Linting completed"
 
-.PHONY: all require-stow clean clean-force clean-ghostty clean-neovim clean-zsh clean-tmux clean-aerospace sync sync-ghostty-linux sync-ghostty-linux-force sync-neovim sync-zsh sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint
+.PHONY: all require-stow clean clean-force clean-neovim clean-zsh clean-tmux clean-aerospace sync sync-neovim sync-zsh sync-tmux sync-aerospace test test-safety test-sync-smoke test-tmux-config check-syntax lint

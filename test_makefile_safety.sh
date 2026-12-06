@@ -42,21 +42,6 @@ assert_contains() {
 	fi
 }
 
-assert_symlink_target() {
-	local path="$1"
-	local expected="$2"
-
-	if [ ! -L "$path" ]; then
-		printf 'Expected symlink: %s\n' "$path" >&2
-		exit 1
-	fi
-
-	if [ "$(readlink "$path")" != "$expected" ]; then
-		printf 'Expected %s to point to %s\n' "$path" "$expected" >&2
-		exit 1
-	fi
-}
-
 assert_symlink_resolves_to() {
 	local path="$1"
 	local expected="$2"
@@ -81,33 +66,6 @@ assert_make_fails() {
 		cat "$TEST_OUTPUT" >&2
 		exit 1
 	fi
-}
-
-test_sync_ghostty_linux_preserves_existing_custom_conf() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	mkdir -p "$home_dir/.config/ghostty"
-	printf 'base config\n' >"$home_dir/.config/ghostty/config"
-	printf 'keep me\n' >"$home_dir/.config/ghostty/custom.conf"
-
-	assert_make_fails "$home_dir" sync-ghostty-linux
-	assert_file_exists "$home_dir/.config/ghostty/custom.conf"
-	assert_contains "$home_dir/.config/ghostty/custom.conf" 'keep me'
-}
-
-test_sync_ghostty_linux_force_replaces_existing_custom_conf() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	mkdir -p "$home_dir/.config/ghostty"
-	printf 'base config\n' >"$home_dir/.config/ghostty/config"
-	printf 'replace me\n' >"$home_dir/.config/ghostty/custom.conf"
-
-	HOME="$home_dir" make sync-ghostty-linux-force >"$TEST_OUTPUT" 2>&1
-	assert_symlink_target "$home_dir/.config/ghostty/custom.conf" "$REPO_ROOT/ghostty-linux/.config/ghostty/custom.conf"
 }
 
 test_clean_neovim_preserves_unmanaged_directory_without_stow() {
@@ -137,19 +95,6 @@ test_clean_zsh_preserves_unmanaged_files_without_stow() {
 	assert_file_exists "$home_dir/.p10k.zsh"
 	assert_contains "$home_dir/.zshrc" 'keep me'
 	assert_contains "$home_dir/.p10k.zsh" 'keep me too'
-}
-
-test_clean_ghostty_preserves_unmanaged_custom_conf_without_stow() {
-	local home_dir
-	home_dir=$(mktemp -d)
-	trap '[ -n "${home_dir-}" ] && rm -rf "$home_dir"' RETURN
-
-	mkdir -p "$home_dir/.config/ghostty"
-	printf 'keep me\n' >"$home_dir/.config/ghostty/custom.conf"
-
-	PATH="/usr/bin:/bin" HOME="$home_dir" make clean-ghostty >"$TEST_OUTPUT" 2>&1
-	assert_file_exists "$home_dir/.config/ghostty/custom.conf"
-	assert_contains "$home_dir/.config/ghostty/custom.conf" 'keep me'
 }
 
 test_sync_tmux_rejects_legacy_config() {
@@ -204,11 +149,8 @@ test_clean_tmux_removes_folded_config_link_without_stow() {
 
 main() {
 	cd "$REPO_ROOT"
-	test_sync_ghostty_linux_preserves_existing_custom_conf
-	test_sync_ghostty_linux_force_replaces_existing_custom_conf
 	test_clean_neovim_preserves_unmanaged_directory_without_stow
 	test_clean_zsh_preserves_unmanaged_files_without_stow
-	test_clean_ghostty_preserves_unmanaged_custom_conf_without_stow
 	test_sync_tmux_rejects_legacy_config
 	test_clean_tmux_preserves_unmanaged_config_without_stow
 	test_clean_tmux_removes_relative_stow_link_without_stow
