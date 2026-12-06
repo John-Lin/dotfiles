@@ -2,7 +2,7 @@
 
 ## Overview
 
-Follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#choose-what-to-sync-on-each-machine) to opt in to Neovim. See [Update Neovim plugins](https://github.com/John-Lin/chezmoi-dotfiles#update-neovim-plugins) for lockfile updates.
+Chezmoi manages Neovim on macOS and Linux by default. Follow the [setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#set-up-a-machine) to sync the configuration. See [Update Neovim plugins](https://github.com/John-Lin/chezmoi-dotfiles#update-neovim-plugins) for lockfile updates.
 
 ## Main Files
 

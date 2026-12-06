@@ -2,7 +2,7 @@
 
 ## Shell
 
-On macOS, follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#choose-what-to-sync-on-each-machine) to opt in to `~/.zshrc` and `~/.p10k.zsh`.
+On macOS, follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#set-up-a-machine) to sync `~/.zshrc` and `~/.p10k.zsh`.
 
 Machine-specific secrets and overrides should go in:
 
@@ -37,7 +37,7 @@ On Linux, chezmoi installs only `~/.config/ghostty/custom.conf`. Keep the main `
 
 	config-file = ?"~/.config/ghostty/custom.conf"
 
-If `~/.config` or `~/.config/ghostty` is a symlink, chezmoi skips Ghostty. Use `ghostty-linux/.config/ghostty/config` as a reference if you need a main config. The Makefile no longer installs or removes Ghostty files.
+If `~/.config` or `~/.config/ghostty` is a symlink, chezmoi skips Ghostty on Linux. Use `ghostty-linux/.config/ghostty/config` as a reference if you need a main config.
 
 ## Alacritty
 
