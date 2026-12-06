@@ -2,11 +2,7 @@
 
 ## Overview
 
-Neovim config lives in `nvim/.config/nvim/` and is installed with:
-
-```bash
-make sync-neovim
-```
+Follow the [chezmoi setup instructions](https://github.com/John-Lin/chezmoi-dotfiles#choose-what-to-sync-on-each-machine) to opt in to Neovim. See [Update Neovim plugins](https://github.com/John-Lin/chezmoi-dotfiles#update-neovim-plugins) for lockfile updates.
 
 ## Main Files
 

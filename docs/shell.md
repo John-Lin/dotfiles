@@ -42,7 +42,7 @@ If `~/.config` or `~/.config/ghostty` is a symlink, chezmoi skips Ghostty. Use `
 ## Alacritty
 
 - Config file: `alacritty/alacritty.toml`
-- This is manual setup, not stow-managed by the Makefile flow
+- Set this up manually.
 
 ## Remote Ghostty SSH
 
